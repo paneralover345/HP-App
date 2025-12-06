@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>HP Quiz</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+  <script src="https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-wasm.js"></script>
+</head>
+<body>
+  <header class="site-header panel">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="images/Hogwarts-Crest.png" alt="Hogwarts crest" class="crest">
+        <h1>Hogwarts Quiz</h1>
+      </div>
+      <nav>
+        <a href="#intro">Intro</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#spells">Spells</a>
+        <a href="#db">Database</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <section id="intro" class="card">
+      <h2>Welcome!</h2>
+      <p>Welcome, witches and wizards, squibs and Muggles alike, to the Great Hall for this evening's Tournament of Knowledge!</p>
+      <button id="toggleTips" class="btn small">Show / Hide Tips</button>
+      <div id="tips" class="hidden panel">
+        <ul>
+          <li>Answers are not sent anywhere — everything runs locally in your browser.</li>
+          <li>You can export the DB as a downloadable file for personal use.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section id="quiz" class="card">
+        <h2>Quiz</h2>
+        <form id="quizForm" novalidate>
+          <ol>
+            <li>
+              <p>What house does Harry Potter belong to?</p>
+              <label><input type="radio" name="q1" value="Gryffindor"> Gryffindor</label>
+              <label><input type="radio" name="q1" value="Slytherin"> Slytherin</label>
+              <label><input type="radio" name="q1" value="Hufflepuff"> Hufflepuff</label>
+            </li>
+            <li>
+              <p>Who is the (book) headmaster in many early books?</p>
+              <label><input type="radio" name="q2" value="Dumbledore"> Albus Dumbledore</label>
+              <label><input type="radio" name="q2" value="Snape"> Severus Snape</label>
+              <label><input type="radio" name="q2" value="McGonagall"> Minerva McGonagall</label>
+            </li>
+            <li>
+              <p>Name Harry's owl.</p>
+              <label><input type="radio" name="q3" value="Hedwig"> Hedwig</label>
+              <label><input type="radio" name="q3" value="Scabbers"> Scabbers</label>
+              <label><input type="radio" name="q3" value="Crookshanks"> Crookshanks</label>
+            </li>
+          </ol>
+
+          <div class="form-actions">
+            <button type="button" id="submitQuiz" class="btn">Submit</button>
+            <button type="button" id="resetQuiz" class="btn ghost">Reset</button>
+          </div>
+        </form>
+
+        <div id="results" class="hidden result-card">
+          <h3>Results</h3>
+          <p id="scoreText"></p>
+          <p id="feedback"></p>
+        </div>
+      </section>
+
+      <aside class="card sidebar">
+        <h3 id="spells">Top Spells (Loaded from spells.json)</h3>
+        <table id="spellsTable" class="spells-table">
+          <thead><tr><th>Rank</th><th>Spell</th><th>Usage</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="revealSpells" class="btn small">Reveal Extra Spells</button>
+        <div id="extraSpells" class="hidden panel"></div>
+      </aside>
+    </section>
+
+
+
+    <section id="db" class="card">
+      <h2>Houses & characters</h2>
+      <p>This section creates two related tables: houses and characters</p>
+
+      <div class="db-actions">
+        <button id="createDb" class="btn">Create DB and Seed Data</button>
+        <button id="runQueries" class="btn ghost">Run Sample Queries</button>
+        <button id="exportDb" class="btn small">Export DB (.sqlite)</button>
+      </div>
+
+      <div id="queryResults" class="panel">
+        <h4>Query output</h4>
+        <pre id="queryOutput">No queries run yet.</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer panel">
+    <p>© 2025 Hogwarts</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
